@@ -1,6 +1,27 @@
 package br.com.fintech.dominio.controller;
 
 public class Receita extends Transacao{
+    private int receitaKey;
+    private String fonte;
     private TipoRecebimento tipoRecebimento;
-    String fonte;
+
+    @Override
+    public void adicionar() {
+
+    }
+
+    @Override
+    public void editar() {
+
+    }
+
+    @Override
+    public boolean excluir() {
+        return false;
+    }
+
+    @Override
+    public void consultar() {
+
+    }
 }
