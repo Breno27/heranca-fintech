@@ -1,6 +1,8 @@
 package br.com.fintech.dominio.controller;
 
-public class Receita extends Transacao{
+import java.util.List;
+
+public class Receita extends Transacao {
     private int receitaKey;
     private String fonte;
     private TipoRecebimento tipoRecebimento;
@@ -21,7 +23,7 @@ public class Receita extends Transacao{
     }
 
     @Override
-    public void consultar() {
-
+    public List consultar() {
+        return null;
     }
 }

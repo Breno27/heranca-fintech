@@ -1,5 +1,7 @@
 package br.com.fintech.dominio.controller;
 
+import java.util.List;
+
 public class Despesa extends Transacao {
     private int depesaKey;
     private String categoria;
@@ -7,7 +9,6 @@ public class Despesa extends Transacao {
 
     @Override
     public void adicionar() {
-
     }
 
     @Override
@@ -21,7 +22,7 @@ public class Despesa extends Transacao {
     }
 
     @Override
-    public void consultar() {
-
+    public List consultar() {
+        return null;
     }
 }
