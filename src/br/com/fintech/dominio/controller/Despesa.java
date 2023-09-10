@@ -1,6 +1,5 @@
 package br.com.fintech.dominio.controller;
 
-import javax.print.attribute.standard.PresentationDirection;
 import java.util.Objects;
 
 public class Despesa extends Transacao {
