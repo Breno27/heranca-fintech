@@ -1,11 +1,8 @@
 package br.com.fintech.testes;
 
-import br.com.fintech.dominio.controller.Meta;
-import br.com.fintech.dominio.controller.Receita;
-import br.com.fintech.dominio.controller.TipoRecebimento;
-import br.com.fintech.dominio.controller.Usuario;
+import br.com.fintech.dominio.controller.*;
 
-import java.util.List;
+import java.util.Date;
 
 public class Main {
     public static void main(String[] args) {
@@ -17,6 +14,17 @@ public class Main {
         usuario.setMeta(new Meta("PC Gamer", 5000));
 
         System.out.println(usuario.getMeta().consultarMeta());
+
+        System.out.println("-------------------------------------------");
+
+        usuario.setReceita(new Receita(3500, "12/03/2023", TipoRecebimento.SALARIO));
+
+        System.out.println(usuario.getReceita().consultarReceita());
+
+        System.out.println("-------------------------------------------");
+
+        usuario.setDespesa(new Despesa(720, "05/05/2023", TipoDespesa.FACULDADE));
+        System.out.println(usuario.getDespesa().consultarDespesa());
 
     }
 }

@@ -7,7 +7,8 @@ public class Usuario {
     private String email;
     private String senha;
     private Meta meta;
-    private Conta conta;
+    private Receita receita;
+    private Despesa despesa;
     private Cartao cartao;
 
     public Usuario(String nome, String email, String senha) {
@@ -17,7 +18,9 @@ public class Usuario {
     }
 
     public void editarPerfil(Usuario usuario, String nome, String email, String senha) {
-        if (Objects.equals(usuario.nome, nome) && Objects.equals(usuario.email, email) && Objects.equals(usuario.senha, senha)) {
+        if (Objects.equals(usuario.getNome(), nome)
+                && Objects.equals(usuario.getEmail(), email)
+                && Objects.equals(usuario.getSenha(), senha)) {
             return;
         }
         setNome(nome);
@@ -25,13 +28,20 @@ public class Usuario {
         setSenha(senha);
     }
 
-
-    public Conta getConta() {
-        return conta;
+    public Receita getReceita() {
+        return receita;
     }
 
-    public void setConta(Conta conta) {
-        this.conta = conta;
+    public void setReceita(Receita receita) {
+        this.receita = receita;
+    }
+
+    public Despesa getDespesa() {
+        return despesa;
+    }
+
+    public void setDespesa(Despesa despesa) {
+        this.despesa = despesa;
     }
 
     public Cartao getCartao() {
@@ -52,6 +62,10 @@ public class Usuario {
 
     public void setSenha(String senha) {
         this.senha = senha;
+    }
+
+    public String getSenha() {
+        return senha;
     }
 
     public void setMeta(Meta meta) {

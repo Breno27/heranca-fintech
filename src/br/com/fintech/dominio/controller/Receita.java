@@ -1,11 +1,36 @@
 package br.com.fintech.dominio.controller;
 
-import java.util.LinkedList;
-import java.util.List;
+import java.util.Objects;
 
 public class Receita extends Transacao {
-    private String fonte;
     private TipoRecebimento tipoRecebimento;
-    private List<Receita> receitas = new LinkedList<>();
 
+    public Receita(double valor, String data, TipoRecebimento tipoRecebimento) {
+        super.setValor(valor);
+        super.setData(data);
+        setTipoRecebimento(tipoRecebimento);
+    }
+
+    public void editarReceita(Receita receita, double valor, String data, TipoRecebimento tipoRecebimento) {
+        if (Objects.equals(receita.getValor(), valor)
+                && Objects.equals(receita.getData(), data)
+                && Objects.equals(receita.getTipoRecebimento(), tipoRecebimento)) {
+            return;
+        }
+        setValor(valor);
+        setData(data);
+        setTipoRecebimento(tipoRecebimento);
+    }
+
+    public String consultarReceita(){
+        return getTipoRecebimento() + " R$: " + getValor() + " Dia: " + getData();
+    }
+
+    public TipoRecebimento getTipoRecebimento() {
+        return tipoRecebimento;
+    }
+
+    public void setTipoRecebimento(TipoRecebimento tipoRecebimento) {
+        this.tipoRecebimento = tipoRecebimento;
+    }
 }
