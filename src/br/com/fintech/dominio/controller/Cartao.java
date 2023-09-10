@@ -6,6 +6,9 @@ public class Cartao {
     private String nome;
     private String validade;
     private double limite;
+    private FormaPagamento formaPagamento;
+    private Bandeira bandeira;
+
 
     public Cartao(String nome, String validade, double limite, FormaPagamento formaPagamento, Bandeira bandeira) {
         setNome(nome);
@@ -76,7 +79,4 @@ public class Cartao {
     public void setBandeira(Bandeira bandeira) {
         this.bandeira = bandeira;
     }
-
-    private FormaPagamento formaPagamento;
-    private Bandeira bandeira;
 }
