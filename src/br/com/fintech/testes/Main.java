@@ -2,35 +2,52 @@ package br.com.fintech.testes;
 
 import br.com.fintech.dominio.controller.*;
 
-import java.util.Date;
+import java.util.LinkedList;
+import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        //classe main para teste
-        //crie no mínimo dois objetos
+        Usuario usuario = new Usuario("fulano da silva", "fulano@teste.com", "SuperSenha123");
 
-        Usuario usuario = new Usuario("breno", "breno@breno.com", "senha123");
+        Cartao cartaoCredito = new Cartao("Nubank", "12/2033", 2500, FormaPagamento.CREDITO, Bandeira.VISA);
 
-        usuario.setMeta(new Meta("PC Gamer", 5000));
+        Meta meta1 = new Meta("Viagem para acapulco", 12000);
+        Meta meta2 = new Meta("Guitarra nova", 3000);
 
-        System.out.println(usuario.getMeta().consultarMeta());
+        Despesa depesaSemCartao = new Despesa(250, "05/11/2023", TipoDespesa.AGUA);
+        Despesa depesaComCartao = new Despesa(600, "07/11/2023", TipoDespesa.FATURA_CARTAO, cartaoCredito);
 
-        System.out.println("-------------------------------------------");
+        Receita receitaSemCartao = new Receita(700, "20/10/2023", TipoRecebimento.FREELANCE);
+        Receita receitaComCartao = new Receita(3500, "20/10/2023", TipoRecebimento.SALARIO, cartaoCredito);
 
-        usuario.setReceita(new Receita(3500, "12/03/2023", TipoRecebimento.SALARIO));
+        System.out.println("Bem vindo: " + usuario.getNome());
 
-        System.out.println(usuario.getReceita().consultarReceita());
+        List<Meta> metas = new LinkedList<>();
+        metas.add(meta1);
+        metas.add(meta2);
 
-        System.out.println("-------------------------------------------");
+        System.out.println("\nSuas metas são:");
+        for (int i = 0; i < metas.size(); i++) {
+            System.out.println(metas.get(i).getDescricao());
+        }
 
-        usuario.setDespesa(new Despesa(720, "05/05/2023", TipoDespesa.FACULDADE));
-        System.out.println(usuario.getDespesa().consultarDespesa());
+        List<Despesa> despesas = new LinkedList<>();
+        despesas.add(depesaSemCartao);
+        despesas.add(depesaComCartao);
 
+        System.out.println("\nSuas despesas são:");
+        for (int i = 0; i < despesas.size(); i++) {
+            System.out.println(despesas.get(i).consultarDespesa());
+        }
 
-        System.out.println("-------------------------------------------");
+        List<Receita> receitas = new LinkedList<>();
+        receitas.add(receitaSemCartao);
+        receitas.add(receitaComCartao);
 
-        Cartao cartao = new Cartao("Nubank", "12/30", 10500, FormaPagamento.CREDITO, Bandeira.MASTERCARD);
-        System.out.println(cartao.consultarCartao());
+        System.out.println("\nSuas receitas são:");
+        for (int i = 0; i < receitas.size(); i++) {
+            System.out.println(receitas.get(i).consultarReceita());
+        }
 
     }
 }

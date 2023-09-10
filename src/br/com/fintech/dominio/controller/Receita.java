@@ -4,7 +4,6 @@ import java.util.Objects;
 
 public class Receita extends Transacao {
     private TipoRecebimento tipoRecebimento;
-    private Cartao cartao;
 
     public Receita(double valor, String data, TipoRecebimento tipoRecebimento) {
         super.setValor(valor);
@@ -16,7 +15,7 @@ public class Receita extends Transacao {
         super.setValor(valor);
         super.setData(data);
         setTipoRecebimento(tipoRecebimento);
-        setCartao(cartao);
+        super.setCartao(cartao);
     }
 
     public void editarReceita(Receita receita, double valor, String data, TipoRecebimento tipoRecebimento) {
@@ -31,15 +30,7 @@ public class Receita extends Transacao {
     }
 
     public String consultarReceita(){
-        return getTipoRecebimento() + " R$: " + getValor() + " Dia: " + getData();
-    }
-
-    public Cartao getCartao() {
-        return cartao;
-    }
-
-    public void setCartao(Cartao cartao) {
-        this.cartao = cartao;
+        return getTipoRecebimento() + " - R$: " + getValor() + " - Dia: " + getData();
     }
 
     public TipoRecebimento getTipoRecebimento() {

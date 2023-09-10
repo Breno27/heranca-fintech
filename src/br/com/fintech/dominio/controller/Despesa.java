@@ -4,7 +4,6 @@ import java.util.Objects;
 
 public class Despesa extends Transacao {
     private TipoDespesa tipoDespesa;
-    private Cartao cartao;
 
     public TipoDespesa getTipoDespesa() {
         return tipoDespesa;
@@ -20,7 +19,7 @@ public class Despesa extends Transacao {
         super.setValor(valor);
         super.setData(data);
         setTipoDespesa(tipoDespesa);
-        setCartao(cartao);
+        super.setCartao(cartao);
     }
 
     public void editarDespesa(Despesa despesa, double valor, String data, TipoDespesa tipoDespesa) {
@@ -35,15 +34,7 @@ public class Despesa extends Transacao {
     }
 
     public String consultarDespesa() {
-        return getTipoDespesa() + " R$: " + getValor() + " Dia: " + getData();
-    }
-
-    public Cartao getCartao() {
-        return cartao;
-    }
-
-    public void setCartao(Cartao cartao) {
-        this.cartao = cartao;
+        return getTipoDespesa() + " - R$: " + getValor() + " - Dia: " + getData();
     }
 
     public void setTipoDespesa(TipoDespesa tipoDespesa) {
