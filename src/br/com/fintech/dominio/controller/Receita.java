@@ -1,5 +1,43 @@
 package br.com.fintech.dominio.controller;
 
-public class Receita {
+import java.util.Objects;
+
+public class Receita extends Transacao {
     private TipoRecebimento tipoRecebimento;
+
+    public Receita(double valor, String data, TipoRecebimento tipoRecebimento) {
+        super.setValor(valor);
+        super.setData(data);
+        setTipoRecebimento(tipoRecebimento);
+    }
+
+    public Receita(double valor, String data, TipoRecebimento tipoRecebimento, Cartao cartao) {
+        super.setValor(valor);
+        super.setData(data);
+        setTipoRecebimento(tipoRecebimento);
+        super.setCartao(cartao);
+    }
+
+    public void editarReceita(Receita receita, double valor, String data, TipoRecebimento tipoRecebimento) {
+        if (Objects.equals(receita.getValor(), valor)
+                && Objects.equals(receita.getData(), data)
+                && Objects.equals(receita.getTipoRecebimento(), tipoRecebimento)) {
+            return;
+        }
+        setValor(valor);
+        setData(data);
+        setTipoRecebimento(tipoRecebimento);
+    }
+
+    public String consultarReceita(){
+        return getTipoRecebimento() + " - R$: " + getValor() + " - Dia: " + getData();
+    }
+
+    public TipoRecebimento getTipoRecebimento() {
+        return tipoRecebimento;
+    }
+
+    public void setTipoRecebimento(TipoRecebimento tipoRecebimento) {
+        this.tipoRecebimento = tipoRecebimento;
+    }
 }
