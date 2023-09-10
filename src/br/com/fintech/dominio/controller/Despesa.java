@@ -4,6 +4,9 @@ import javax.print.attribute.standard.PresentationDirection;
 import java.util.Objects;
 
 public class Despesa extends Transacao {
+    private TipoDespesa tipoDespesa;
+    private Cartao cartao;
+
     public TipoDespesa getTipoDespesa() {
         return tipoDespesa;
     }
@@ -12,6 +15,13 @@ public class Despesa extends Transacao {
         super.setValor(valor);
         super.setData(data);
         setTipoDespesa(tipoDespesa);
+    }
+
+    public Despesa(double valor, String data, TipoDespesa tipoDespesa, Cartao cartao) {
+        super.setValor(valor);
+        super.setData(data);
+        setTipoDespesa(tipoDespesa);
+        setCartao(cartao);
     }
 
     public void editarDespesa(Despesa despesa, double valor, String data, TipoDespesa tipoDespesa) {
@@ -29,10 +39,16 @@ public class Despesa extends Transacao {
         return getTipoDespesa() + " R$: " + getValor() + " Dia: " + getData();
     }
 
+    public Cartao getCartao() {
+        return cartao;
+    }
+
+    public void setCartao(Cartao cartao) {
+        this.cartao = cartao;
+    }
+
     public void setTipoDespesa(TipoDespesa tipoDespesa) {
         this.tipoDespesa = tipoDespesa;
     }
-
-    private TipoDespesa tipoDespesa;
 
 }
