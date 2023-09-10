@@ -1,5 +1,6 @@
 package br.com.fintech.testes;
 
+import br.com.fintech.dominio.controller.Meta;
 import br.com.fintech.dominio.controller.Receita;
 import br.com.fintech.dominio.controller.TipoRecebimento;
 import br.com.fintech.dominio.controller.Usuario;
@@ -12,10 +13,10 @@ public class Main {
         //crie no mínimo dois objetos
 
         Usuario usuario = new Usuario("breno", "breno@breno.com", "senha123");
-        Usuario usuario2 = new Usuario("breno", "breno@breno.com", "senha123");
 
-        System.out.println(usuario.getUserKey() + "\n" + usuario.getNome() + "\n" + usuario.getEmail());
-        System.out.println(usuario2.getUserKey() + "\n" + usuario2.getNome() + "\n" + usuario2.getEmail());
+        usuario.setMeta(new Meta("PC Gamer", 5000));
+
+        System.out.println(usuario.getMeta().consultarMeta());
 
     }
 }

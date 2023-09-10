@@ -17,7 +17,7 @@ public class Usuario {
     }
 
     public void editarPerfil(Usuario usuario, String nome, String email, String senha) {
-        if(Objects.equals(usuario.nome, nome) && Objects.equals(usuario.email, email) && Objects.equals(usuario.senha, senha)){
+        if (Objects.equals(usuario.nome, nome) && Objects.equals(usuario.email, email) && Objects.equals(usuario.senha, senha)) {
             return;
         }
         setNome(nome);
