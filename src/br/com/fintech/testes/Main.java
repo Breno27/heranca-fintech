@@ -9,7 +9,8 @@ public class Main {
     public static void main(String[] args) {
         Usuario usuario = new Usuario("fulano da silva", "fulano@teste.com", "SuperSenha123");
 
-        Cartao cartaoCredito = new Cartao("Nubank", "12/2033", 2500, FormaPagamento.CREDITO, Bandeira.VISA);
+        Cartao cartaoCredito = new Cartao("Nubank", "12/2030", 2500, FormaPagamento.CREDITO, Bandeira.VISA);
+        Cartao cartaoDebito = new Cartao("Santander", "12/2033", 1500, FormaPagamento.CREDITO_E_DEBITO, Bandeira.VISA);
 
         Meta meta1 = new Meta("Viagem para acapulco", 12000);
         Meta meta2 = new Meta("Guitarra nova", 3000);
@@ -18,7 +19,7 @@ public class Main {
         Despesa depesaComCartao = new Despesa(600, "07/11/2023", TipoDespesa.FATURA_CARTAO, cartaoCredito);
 
         Receita receitaSemCartao = new Receita(700, "20/10/2023", TipoRecebimento.FREELANCE);
-        Receita receitaComCartao = new Receita(3500, "20/10/2023", TipoRecebimento.SALARIO, cartaoCredito);
+        Receita receitaComCartao = new Receita(3500, "05/10/2023", TipoRecebimento.SALARIO, cartaoDebito);
 
         System.out.println("Bem vindo: " + usuario.getNome());
 
@@ -28,7 +29,7 @@ public class Main {
 
         System.out.println("\nSuas metas são:");
         for (int i = 0; i < metas.size(); i++) {
-            System.out.println(metas.get(i).getDescricao());
+            System.out.println(metas.get(i).getDescricao() + " R$ " + metas.get(i).getValor());
         }
 
         List<Despesa> despesas = new LinkedList<>();
