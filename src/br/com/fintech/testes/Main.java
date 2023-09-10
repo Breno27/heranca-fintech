@@ -12,18 +12,10 @@ public class Main {
         //crie no mínimo dois objetos
 
         Usuario usuario = new Usuario("breno", "breno@breno.com", "senha123");
+        Usuario usuario2 = new Usuario("breno", "breno@breno.com", "senha123");
 
-        System.out.println(usuario.getNome() + "\n" + usuario.getEmail());
-        System.out.println(usuario);
+        System.out.println(usuario.getUserKey() + "\n" + usuario.getNome() + "\n" + usuario.getEmail());
+        System.out.println(usuario2.getUserKey() + "\n" + usuario2.getNome() + "\n" + usuario2.getEmail());
 
-        usuario.editarPerfil(usuario,"breno fernandes", "breno.breno@breno.com", "senha123");
-
-        System.out.println(usuario.getNome() + "\n" + usuario.getEmail());
-        System.out.println(usuario);
-
-        usuario.editarPerfil(usuario,"breno fernandes", "breno.breno@breno.com", "senha123");
-
-        System.out.println(usuario.getNome() + "\n" + usuario.getEmail());
-        System.out.println(usuario);
     }
 }

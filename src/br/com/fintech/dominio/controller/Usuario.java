@@ -3,11 +3,12 @@ package br.com.fintech.dominio.controller;
 import java.util.Objects;
 
 public class Usuario {
-    private int userKey;
     private String nome;
     private String email;
     private String senha;
     private Meta meta;
+    private Conta conta;
+    private Cartao cartao;
 
     public Usuario(String nome, String email, String senha) {
         setNome(nome);
@@ -24,6 +25,23 @@ public class Usuario {
         setSenha(senha);
     }
 
+
+    public Conta getConta() {
+        return conta;
+    }
+
+    public void setConta(Conta conta) {
+        this.conta = conta;
+    }
+
+    public Cartao getCartao() {
+        return cartao;
+    }
+
+    public void setCartao(Cartao cartao) {
+        this.cartao = cartao;
+    }
+
     public void setNome(String nome) {
         this.nome = nome;
     }
@@ -38,10 +56,6 @@ public class Usuario {
 
     public void setMeta(Meta meta) {
         this.meta = meta;
-    }
-
-    public int getUserKey() {
-        return userKey;
     }
 
     public String getNome() {
