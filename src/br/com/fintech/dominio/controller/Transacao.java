@@ -2,7 +2,7 @@ package br.com.fintech.dominio.controller;
 
 import java.util.Date;
 
-public abstract class Transacao implements Manipulavel{
+public abstract class Transacao {
 
     /* essa classe transação implementa a interface manipulavel,
      porém ela é uma classe abstrata e que é mãe de receita e despesa,
