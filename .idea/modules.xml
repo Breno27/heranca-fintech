@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/fintech.iml" filepath="$PROJECT_DIR$/fintech.iml" />
+      <module fileurl="file://$PROJECT_DIR$/heranca-fintech.iml" filepath="$PROJECT_DIR$/heranca-fintech.iml" />
     </modules>
   </component>
 </project>

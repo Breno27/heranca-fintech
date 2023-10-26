@@ -3,6 +3,10 @@ package br.com.fintech.dominio.controller;
 import java.util.Objects;
 
 public class Despesa extends Transacao {
+    private int codigoDespesa;
+    private int codigoUsuario;
+    private int codigoTipoDespesa;
+    private double valorDespesa;
     private TipoDespesa tipoDespesa;
 
     public Despesa(double valor, String data, TipoDespesa tipoDespesa) {
@@ -16,6 +20,13 @@ public class Despesa extends Transacao {
         super.setData(data);
         setTipoDespesa(tipoDespesa);
         super.setCartao(cartao);
+    }
+
+    public Despesa(int codigoDespesa, int codigoUsuario, int codigoTipoDespesa, double valorDespesa) {
+        this.codigoDespesa = codigoDespesa;
+        this.codigoUsuario = codigoUsuario;
+        this.codigoTipoDespesa = codigoTipoDespesa;
+        this.valorDespesa = valorDespesa;
     }
 
     public void editarDespesa(Despesa despesa, double valor, String data, TipoDespesa tipoDespesa) {
@@ -41,4 +52,14 @@ public class Despesa extends Transacao {
         this.tipoDespesa = tipoDespesa;
     }
 
+    @Override
+    public String toString() {
+        return "Despesa{" +
+                "codigoDespesa=" + codigoDespesa +
+                ", codigoUsuario=" + codigoUsuario +
+                ", codigoTipoDespesa=" + codigoTipoDespesa +
+                ", valorDespesa=" + valorDespesa +
+                ", tipoDespesa=" + tipoDespesa +
+                '}';
+    }
 }
